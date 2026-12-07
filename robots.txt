@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://DOMAIN-KAMU.com/sitemap.xml
