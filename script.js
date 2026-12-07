@@ -62,9 +62,11 @@ let html=""
     </div>`
 }
 function loadPosting() {
+    console.log('LOAD POSTING DIJALANKAN')
     fetch('/postingan')
     .then(res => res.json())
     .then(post => {
+        console.log('DATA POSTING TERBARU:', post)
         if(!post) return
 
        
@@ -117,8 +119,10 @@ function kirimPostingan(){
     })
     .then(res =>res.json())
     .then(data=> {
+         console.log('HASIL POST:', data)
         if(data.success){
             text.value=''
+             console.log('MEMANGGIL LOAD POSTING')
            loadPosting()
         }
     })
@@ -300,4 +304,9 @@ function logout() {
 }
 
 loadProfil()
-setTimeout(loadProfil,3000)
+function cekPosting() {
+    loadPosting()
+    setTimeout(cekPosting,3000)
+}
+
+cekPosting()
