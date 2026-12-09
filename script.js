@@ -2,7 +2,11 @@ const profil = document.getElementById('keterangan-profil')
 const profilUtama = document.getElementById('profil-utama')
 const postingan =document.getElementById('content-posting')
 
+let arrayBadge = []
+let idSaya = null
 
+ // variabel untuk idnotif
+        let idNotif=null
 
 function loadProfil() {
 
@@ -12,6 +16,7 @@ function loadProfil() {
 
     .then(saya => {
 
+        idSaya=saya.id
          profil.innerHTML = ''
           
         console.log('DATA PROFIL DARI SERVER:', saya)
@@ -61,6 +66,9 @@ let html=""
 
     </div>`
 }
+
+let badge=document.getElementById('badge')
+
 function loadPosting() {
     console.log('LOAD POSTING DIJALANKAN')
     fetch('/postingan')
@@ -69,7 +77,25 @@ function loadPosting() {
         console.log('DATA POSTING TERBARU:', post)
         if(!post) return
 
+        // notif postingan
+       let postingBaru = false
        
+        post.forEach(p => {
+
+            const sama = arrayBadge.find(i => i.id === p.id)
+
+            if(!sama && p.userId !== idSaya) {
+                postingBaru = true
+                idNotif=p.id
+            }
+
+        })
+
+        arrayBadge = post
+
+        if(postingBaru) {
+            badge.style.display = 'block'
+        }
 
         postingan.innerHTML =''
 
@@ -77,11 +103,25 @@ function loadPosting() {
     })
 }
 
+// TOMBOL NOTIF
+
+const btn = document.getElementById('btn')
+btn.addEventListener('click',function() {
+    badge.style.display='none'
+    const postid=document.getElementById(`post-${idNotif}`)
+    if(postid){
+        postid.scrollIntoView({
+            behavior:'smooth',
+            block:'center'
+        })
+    }
+})
+
 function renderPosting(post)
 {
 post.forEach(i => {
     postingan.innerHTML +=`
-    <div class='post-content'>
+    <div class='post-content' id="post-${i.id}">
         <div class='post-body'>
         <div class='img'>
             FOTO
