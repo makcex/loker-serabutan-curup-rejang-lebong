@@ -205,7 +205,7 @@ app.post('/postingan',(req,res)=>{
     nama: req.session.nama || '',
     tanggal: new Date().toLocaleDateString('id-ID')
 }
-posts.push(lowongan)
+posts.unshift(lowongan)
 simpan(postsJson,posts)
 
 res.json({

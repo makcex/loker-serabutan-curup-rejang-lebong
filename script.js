@@ -108,6 +108,7 @@ function loadPosting() {
 const btn = document.getElementById('btn')
 btn.addEventListener('click',function() {
     badge.style.display='none'
+    btn.style.display='none'
     const postid=document.getElementById(`post-${idNotif}`)
     if(postid){
         postid.scrollIntoView({
